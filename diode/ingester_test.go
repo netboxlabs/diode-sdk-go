@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
 
 	"github.com/netboxlabs/diode-sdk-go/diode/v1/diodepb"
@@ -150,11 +151,45 @@ func TestDeviceMethods(t *testing.T) {
 				return d.ConvertToProtoEntity()
 			},
 		},
+		{
+			name:     "GetReplicateComponents",
+			device:   &Device{ReplicateComponents: Bool(false)},
+			expected: Bool(false),
+			method:   func(d *Device) interface{} { return d.GetReplicateComponents() },
+		},
+		{
+			name:     "ConvertToProtoMessage keeps an explicit false",
+			device:   &Device{Name: String("device-1"), ReplicateComponents: Bool(false)},
+			expected: &diodepb.Device{Name: String("device-1"), ReplicateComponents: Bool(false)},
+			method:   func(d *Device) interface{} { return d.ConvertToProtoMessage() },
+		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			require.Equal(t, tt.expected, tt.method(tt.device))
+		})
+	}
+}
+
+// An explicit false must be carried in the serialized entity, and an unset
+// option must stay unset.
+func TestDeviceReplicateComponentsOnTheWire(t *testing.T) {
+	for _, tt := range []struct {
+		name  string
+		value *bool
+	}{
+		{"explicit false", Bool(false)},
+		{"explicit true", Bool(true)},
+		{"unset", nil},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			device := &Device{Name: String("device-1"), ReplicateComponents: tt.value}
+			wire, err := proto.Marshal(device.ConvertToProtoEntity())
+			require.NoError(t, err)
+			var got diodepb.Entity
+			require.NoError(t, proto.Unmarshal(wire, &got))
+			require.Equal(t, tt.value, got.GetDevice().ReplicateComponents)
 		})
 	}
 }

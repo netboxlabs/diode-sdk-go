@@ -63,6 +63,7 @@ func CustomLinkExtended() *diode.CustomLink {
 		GroupName:   diode.String("Example GroupName"),
 		ButtonClass: diode.String("black"),
 		NewWindow:   diode.Bool(true),
+		Restricted:  diode.Bool(true),
 	}
 }
 
@@ -78,6 +79,7 @@ func CustomLinkExplicit() *diode.CustomLink {
 		GroupName:   diode.String("Example GroupName"),
 		ButtonClass: diode.String("black"),
 		NewWindow:   diode.Bool(true),
+		Restricted:  diode.Bool(true),
 		Owner: &diode.Owner{
 			Name: diode.String("Example Name"),
 			Group: &diode.OwnerGroup{
