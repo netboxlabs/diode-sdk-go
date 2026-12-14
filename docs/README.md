@@ -1,7 +1,7 @@
 # Diode Go SDK - Entity Examples
 
-Source: NetBox v4.7.0
-Generated: 2026-09-02 20:52:39Z
+Source: NetBox v4.8.0-pre
+Generated: 2026-12-14 14:23:53Z
 
 ## Prerequisites
 
@@ -133,6 +133,7 @@ Switch between patterns by uncommenting the desired function call in `main()`.
 - [CoolingOutflow](examples/cooling_outflow/)
 - [CoolingSource](examples/cooling_source/)
 - [DeviceConfig](examples/device_config/)
+- [MACBlock](examples/mac_block/)
 - [ModuleBayType](examples/module_bay_type/)
 - [RackGroup](examples/rack_group/)
 - [ScriptModule](examples/script_module/)

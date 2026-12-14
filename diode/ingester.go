@@ -1,5 +1,5 @@
 // Generated code. DO NOT EDIT.
-// Timestamp: 2026-09-02 20:52:39Z
+// Timestamp: 2026-12-14 14:23:51Z
 //
 
 package diode
@@ -2428,6 +2428,7 @@ type ContactAssignment struct {
 	//  - CoolingOutflow
 	//  - CoolingSource
 	//  - ModuleBayType
+	//  - MACBlock
 	Object       anyContactAssignmentObjectValue
 	Contact      *Contact
 	Role         *ContactRole
@@ -2865,6 +2866,7 @@ type CustomFieldObjectReference struct {
 	//  - CoolingOutflow
 	//  - CoolingSource
 	//  - ModuleBayType
+	//  - MACBlock
 	Object anyCustomFieldObjectReferenceObjectValue
 }
 
@@ -2946,72 +2948,74 @@ func (e *CustomFieldValue) GetValue() any {
 }
 
 type Device struct {
-	Name           *string
-	DeviceType     *DeviceType
-	Role           *DeviceRole
-	Tenant         *Tenant
-	Platform       *Platform
-	Serial         *string
-	AssetTag       *string
-	Site           *Site
-	Location       *Location
-	Rack           *Rack
-	Position       *float64
-	Face           *string
-	Latitude       *float64
-	Longitude      *float64
-	Status         *string
-	Airflow        *string
-	PrimaryIp4     *IPAddress
-	PrimaryIp6     *IPAddress
-	OobIp          *IPAddress
-	Cluster        *Cluster
-	VirtualChassis *VirtualChassis
-	VcPosition     *int64
-	VcPriority     *int64
-	Description    *string
-	Comments       *string
-	Tags           []*Tag
-	CustomFields   map[string]*CustomFieldValue
-	Metadata       Metadata
-	Owner          *Owner
-	Config         *DeviceConfig
-	CoolingMethod  *string
+	Name                *string
+	DeviceType          *DeviceType
+	Role                *DeviceRole
+	Tenant              *Tenant
+	Platform            *Platform
+	Serial              *string
+	AssetTag            *string
+	Site                *Site
+	Location            *Location
+	Rack                *Rack
+	Position            *float64
+	Face                *string
+	Latitude            *float64
+	Longitude           *float64
+	Status              *string
+	Airflow             *string
+	PrimaryIp4          *IPAddress
+	PrimaryIp6          *IPAddress
+	OobIp               *IPAddress
+	Cluster             *Cluster
+	VirtualChassis      *VirtualChassis
+	VcPosition          *int64
+	VcPriority          *int64
+	Description         *string
+	Comments            *string
+	Tags                []*Tag
+	CustomFields        map[string]*CustomFieldValue
+	Metadata            Metadata
+	Owner               *Owner
+	Config              *DeviceConfig
+	CoolingMethod       *string
+	ReplicateComponents *bool
 }
 
 func (e *Device) ConvertToProtoMessage() proto.Message {
 	r := &pb.Device{
-		Name:           e.GetName(),
-		DeviceType:     e.GetDeviceType(),
-		Role:           e.GetRole(),
-		Tenant:         e.GetTenant(),
-		Platform:       e.GetPlatform(),
-		Serial:         e.GetSerial(),
-		AssetTag:       e.GetAssetTag(),
-		Site:           e.GetSite(),
-		Location:       e.GetLocation(),
-		Rack:           e.GetRack(),
-		Position:       e.GetPosition(),
-		Face:           e.GetFace(),
-		Latitude:       e.GetLatitude(),
-		Longitude:      e.GetLongitude(),
-		Status:         e.GetStatus(),
-		Airflow:        e.GetAirflow(),
-		PrimaryIp4:     e.GetPrimaryIp4(),
-		PrimaryIp6:     e.GetPrimaryIp6(),
-		OobIp:          e.GetOobIp(),
-		Cluster:        e.GetCluster(),
-		VirtualChassis: e.GetVirtualChassis(),
-		VcPosition:     e.GetVcPosition(),
-		VcPriority:     e.GetVcPriority(),
-		Description:    e.GetDescription(),
-		Comments:       e.GetComments(),
-		Tags:           e.GetTags(),
-		CustomFields:   e.GetCustomFields(),
-		Metadata:       e.GetMetadata(),
-		Owner:          e.GetOwner(),
-		Config:         e.GetConfig(),
-		CoolingMethod:  e.GetCoolingMethod(),
+		Name:                e.GetName(),
+		DeviceType:          e.GetDeviceType(),
+		Role:                e.GetRole(),
+		Tenant:              e.GetTenant(),
+		Platform:            e.GetPlatform(),
+		Serial:              e.GetSerial(),
+		AssetTag:            e.GetAssetTag(),
+		Site:                e.GetSite(),
+		Location:            e.GetLocation(),
+		Rack:                e.GetRack(),
+		Position:            e.GetPosition(),
+		Face:                e.GetFace(),
+		Latitude:            e.GetLatitude(),
+		Longitude:           e.GetLongitude(),
+		Status:              e.GetStatus(),
+		Airflow:             e.GetAirflow(),
+		PrimaryIp4:          e.GetPrimaryIp4(),
+		PrimaryIp6:          e.GetPrimaryIp6(),
+		OobIp:               e.GetOobIp(),
+		Cluster:             e.GetCluster(),
+		VirtualChassis:      e.GetVirtualChassis(),
+		VcPosition:          e.GetVcPosition(),
+		VcPriority:          e.GetVcPriority(),
+		Description:         e.GetDescription(),
+		Comments:            e.GetComments(),
+		Tags:                e.GetTags(),
+		CustomFields:        e.GetCustomFields(),
+		Metadata:            e.GetMetadata(),
+		Owner:               e.GetOwner(),
+		Config:              e.GetConfig(),
+		CoolingMethod:       e.GetCoolingMethod(),
+		ReplicateComponents: e.GetReplicateComponents(),
 	}
 	return r
 }
@@ -3280,6 +3284,14 @@ func (e *Device) GetCoolingMethod() *string {
 	var r *string
 	if e != nil && e.CoolingMethod != nil {
 		r = e.CoolingMethod
+	}
+	return r
+}
+
+func (e *Device) GetReplicateComponents() *bool {
+	var r *bool
+	if e != nil && e.ReplicateComponents != nil {
+		r = e.ReplicateComponents
 	}
 	return r
 }
@@ -4028,6 +4040,7 @@ type FHRPGroupAssignment struct {
 	//  - CoolingOutflow
 	//  - CoolingSource
 	//  - ModuleBayType
+	//  - MACBlock
 	Interface anyFHRPGroupAssignmentInterfaceValue
 	Priority  *int64
 	Metadata  Metadata
@@ -4373,6 +4386,7 @@ type GenericObject struct {
 	//  - CoolingOutflow
 	//  - CoolingSource
 	//  - ModuleBayType
+	//  - MACBlock
 	Object anyGenericObjectObjectValue
 }
 
@@ -5459,6 +5473,8 @@ type Interface struct {
 	Channels              *int64
 	ChannelId             *int64
 	MacAddress            *string
+	LagMode               *string
+	LagHashPolicy         *string
 }
 
 func (e *Interface) ConvertToProtoMessage() proto.Message {
@@ -5502,6 +5518,8 @@ func (e *Interface) ConvertToProtoMessage() proto.Message {
 		Channels:              e.GetChannels(),
 		ChannelId:             e.GetChannelId(),
 		MacAddress:            e.GetMacAddress(),
+		LagMode:               e.GetLagMode(),
+		LagHashPolicy:         e.GetLagHashPolicy(),
 	}
 	return r
 }
@@ -5840,6 +5858,22 @@ func (e *Interface) GetMacAddress() *string {
 	var r *string
 	if e != nil && e.MacAddress != nil {
 		r = e.MacAddress
+	}
+	return r
+}
+
+func (e *Interface) GetLagMode() *string {
+	var r *string
+	if e != nil && e.LagMode != nil {
+		r = e.LagMode
+	}
+	return r
+}
+
+func (e *Interface) GetLagHashPolicy() *string {
+	var r *string
+	if e != nil && e.LagHashPolicy != nil {
+		r = e.LagHashPolicy
 	}
 	return r
 }
@@ -6457,6 +6491,7 @@ type L2VPNTermination struct {
 	//  - CoolingOutflow
 	//  - CoolingSource
 	//  - ModuleBayType
+	//  - MACBlock
 	AssignedObject anyL2VPNTerminationAssignedObjectValue
 	Tags           []*Tag
 	CustomFields   map[string]*CustomFieldValue
@@ -11547,6 +11582,7 @@ type TunnelTermination struct {
 	//  - CoolingOutflow
 	//  - CoolingSource
 	//  - ModuleBayType
+	//  - MACBlock
 	Termination  anyTunnelTerminationTerminationValue
 	OutsideIp    *IPAddress
 	Tags         []*Tag
@@ -11986,6 +12022,7 @@ type VLANTranslationPolicy struct {
 	Metadata    Metadata
 	Owner       *Owner
 	Comments    *string
+	Tags        []*Tag
 }
 
 func (e *VLANTranslationPolicy) ConvertToProtoMessage() proto.Message {
@@ -11995,6 +12032,7 @@ func (e *VLANTranslationPolicy) ConvertToProtoMessage() proto.Message {
 		Metadata:    e.GetMetadata(),
 		Owner:       e.GetOwner(),
 		Comments:    e.GetComments(),
+		Tags:        e.GetTags(),
 	}
 	return r
 }
@@ -12047,12 +12085,23 @@ func (e *VLANTranslationPolicy) GetComments() *string {
 	return r
 }
 
+func (e *VLANTranslationPolicy) GetTags() []*pb.Tag {
+	var r []*pb.Tag
+	if e != nil && e.Tags != nil {
+		for _, v := range e.Tags {
+			r = append(r, v.ConvertToProtoMessage().(*pb.Tag))
+		}
+	}
+	return r
+}
+
 type VLANTranslationRule struct {
 	Policy      *VLANTranslationPolicy
 	LocalVid    *int64
 	RemoteVid   *int64
 	Description *string
 	Metadata    Metadata
+	Tags        []*Tag
 }
 
 func (e *VLANTranslationRule) ConvertToProtoMessage() proto.Message {
@@ -12062,6 +12111,7 @@ func (e *VLANTranslationRule) ConvertToProtoMessage() proto.Message {
 		RemoteVid:   e.GetRemoteVid(),
 		Description: e.GetDescription(),
 		Metadata:    e.GetMetadata(),
+		Tags:        e.GetTags(),
 	}
 	return r
 }
@@ -12110,6 +12160,16 @@ func (e *VLANTranslationRule) GetMetadata() *structpb.Struct {
 	var r *structpb.Struct
 	if e != nil && e.Metadata != nil {
 		r, _ = structpb.NewStruct(convertMetadata(e.Metadata))
+	}
+	return r
+}
+
+func (e *VLANTranslationRule) GetTags() []*pb.Tag {
+	var r []*pb.Tag
+	if e != nil && e.Tags != nil {
+		for _, v := range e.Tags {
+			r = append(r, v.ConvertToProtoMessage().(*pb.Tag))
+		}
 	}
 	return r
 }
@@ -14472,6 +14532,7 @@ type JournalEntry struct {
 	//  - CoolingOutflow
 	//  - CoolingSource
 	//  - ModuleBayType
+	//  - MACBlock
 	AssignedObject anyJournalEntryAssignedObjectValue
 	Kind           *string
 	Comments       *string
@@ -14695,6 +14756,7 @@ type CustomLink struct {
 	ObjectTypes []string
 	Metadata    Metadata
 	Owner       *Owner
+	Restricted  *bool
 }
 
 func (e *CustomLink) ConvertToProtoMessage() proto.Message {
@@ -14710,6 +14772,7 @@ func (e *CustomLink) ConvertToProtoMessage() proto.Message {
 		ObjectTypes: e.GetObjectTypes(),
 		Metadata:    e.GetMetadata(),
 		Owner:       e.GetOwner(),
+		Restricted:  e.GetRestricted(),
 	}
 	return r
 }
@@ -14808,6 +14871,14 @@ func (e *CustomLink) GetOwner() *pb.Owner {
 	var r *pb.Owner
 	if e != nil && e.Owner != nil {
 		r = e.Owner.ConvertToProtoMessage().(*pb.Owner)
+	}
+	return r
+}
+
+func (e *CustomLink) GetRestricted() *bool {
+	var r *bool
+	if e != nil && e.Restricted != nil {
+		r = e.Restricted
 	}
 	return r
 }
@@ -16191,6 +16262,135 @@ func (e *ModuleBayType) GetCustomFields() map[string]*pb.CustomFieldValue {
 }
 
 func (e *ModuleBayType) GetMetadata() *structpb.Struct {
+	var r *structpb.Struct
+	if e != nil && e.Metadata != nil {
+		r, _ = structpb.NewStruct(convertMetadata(e.Metadata))
+	}
+	return r
+}
+
+type MACBlock struct {
+	Prefix        *string
+	PrefixLength  *int64
+	Name          *string
+	EnforceUnique *bool
+	Description   *string
+	Owner         *Owner
+	Comments      *string
+	Tags          []*Tag
+	CustomFields  map[string]*CustomFieldValue
+	Metadata      Metadata
+}
+
+func (e *MACBlock) ConvertToProtoMessage() proto.Message {
+	r := &pb.MACBlock{
+		Prefix:        e.GetPrefix(),
+		PrefixLength:  e.GetPrefixLength(),
+		Name:          e.GetName(),
+		EnforceUnique: e.GetEnforceUnique(),
+		Description:   e.GetDescription(),
+		Owner:         e.GetOwner(),
+		Comments:      e.GetComments(),
+		Tags:          e.GetTags(),
+		CustomFields:  e.GetCustomFields(),
+		Metadata:      e.GetMetadata(),
+	}
+	return r
+}
+
+func (e *MACBlock) ConvertToProtoEntity() *pb.Entity {
+	return &pb.Entity{
+		Entity: &pb.Entity_MacBlock{
+			MacBlock: e.ConvertToProtoMessage().(*pb.MACBlock),
+		},
+	}
+}
+
+func (e *MACBlock) SetCustomField(key string, value any) error {
+	if e.CustomFields == nil {
+		e.CustomFields = make(map[string]*CustomFieldValue)
+	}
+	return setCustomField(e.CustomFields, key, value)
+}
+
+func (e *MACBlock) GetPrefix() string {
+	var r string
+	if e != nil && e.Prefix != nil {
+		r = *e.Prefix
+	}
+	return r
+}
+
+func (e *MACBlock) GetPrefixLength() *int64 {
+	var r *int64
+	if e != nil && e.PrefixLength != nil {
+		r = e.PrefixLength
+	}
+	return r
+}
+
+func (e *MACBlock) GetName() *string {
+	var r *string
+	if e != nil && e.Name != nil {
+		r = e.Name
+	}
+	return r
+}
+
+func (e *MACBlock) GetEnforceUnique() *bool {
+	var r *bool
+	if e != nil && e.EnforceUnique != nil {
+		r = e.EnforceUnique
+	}
+	return r
+}
+
+func (e *MACBlock) GetDescription() *string {
+	var r *string
+	if e != nil && e.Description != nil {
+		r = e.Description
+	}
+	return r
+}
+
+func (e *MACBlock) GetOwner() *pb.Owner {
+	var r *pb.Owner
+	if e != nil && e.Owner != nil {
+		r = e.Owner.ConvertToProtoMessage().(*pb.Owner)
+	}
+	return r
+}
+
+func (e *MACBlock) GetComments() *string {
+	var r *string
+	if e != nil && e.Comments != nil {
+		r = e.Comments
+	}
+	return r
+}
+
+func (e *MACBlock) GetTags() []*pb.Tag {
+	var r []*pb.Tag
+	if e != nil && e.Tags != nil {
+		for _, v := range e.Tags {
+			r = append(r, v.ConvertToProtoMessage().(*pb.Tag))
+		}
+	}
+	return r
+}
+
+func (e *MACBlock) GetCustomFields() map[string]*pb.CustomFieldValue {
+	var r map[string]*pb.CustomFieldValue
+	if e != nil && e.CustomFields != nil {
+		r = make(map[string]*pb.CustomFieldValue)
+		for k, v := range e.CustomFields {
+			r[k] = v.ConvertToProtoMessage().(*pb.CustomFieldValue)
+		}
+	}
+	return r
+}
+
+func (e *MACBlock) GetMetadata() *structpb.Struct {
 	var r *structpb.Struct
 	if e != nil && e.Metadata != nil {
 		r, _ = structpb.NewStruct(convertMetadata(e.Metadata))
@@ -21209,6 +21409,50 @@ func (e *ModuleBayType) anyTunnelTerminationTerminationValueApplyTo(p *pb.Tunnel
 func (e *ModuleBayType) anyJournalEntryAssignedObjectValueApplyTo(p *pb.JournalEntry) {
 	p.AssignedObject = &pb.JournalEntry_AssignedObjectModuleBayType{
 		AssignedObjectModuleBayType: e.ConvertToProtoMessage().(*pb.ModuleBayType),
+	}
+}
+
+// implementation of oneof interfaces for MACBlock.
+
+func (e *MACBlock) anyContactAssignmentObjectValueApplyTo(p *pb.ContactAssignment) {
+	p.Object = &pb.ContactAssignment_ObjectMacBlock{
+		ObjectMacBlock: e.ConvertToProtoMessage().(*pb.MACBlock),
+	}
+}
+
+func (e *MACBlock) anyCustomFieldObjectReferenceObjectValueApplyTo(p *pb.CustomFieldObjectReference) {
+	p.Object = &pb.CustomFieldObjectReference_MacBlock{
+		MacBlock: e.ConvertToProtoMessage().(*pb.MACBlock),
+	}
+}
+
+func (e *MACBlock) anyFHRPGroupAssignmentInterfaceValueApplyTo(p *pb.FHRPGroupAssignment) {
+	p.Interface = &pb.FHRPGroupAssignment_InterfaceMacBlock{
+		InterfaceMacBlock: e.ConvertToProtoMessage().(*pb.MACBlock),
+	}
+}
+
+func (e *MACBlock) anyGenericObjectObjectValueApplyTo(p *pb.GenericObject) {
+	p.Object = &pb.GenericObject_ObjectMacBlock{
+		ObjectMacBlock: e.ConvertToProtoMessage().(*pb.MACBlock),
+	}
+}
+
+func (e *MACBlock) anyL2VPNTerminationAssignedObjectValueApplyTo(p *pb.L2VPNTermination) {
+	p.AssignedObject = &pb.L2VPNTermination_AssignedObjectMacBlock{
+		AssignedObjectMacBlock: e.ConvertToProtoMessage().(*pb.MACBlock),
+	}
+}
+
+func (e *MACBlock) anyTunnelTerminationTerminationValueApplyTo(p *pb.TunnelTermination) {
+	p.Termination = &pb.TunnelTermination_TerminationMacBlock{
+		TerminationMacBlock: e.ConvertToProtoMessage().(*pb.MACBlock),
+	}
+}
+
+func (e *MACBlock) anyJournalEntryAssignedObjectValueApplyTo(p *pb.JournalEntry) {
+	p.AssignedObject = &pb.JournalEntry_AssignedObjectMacBlock{
+		AssignedObjectMacBlock: e.ConvertToProtoMessage().(*pb.MACBlock),
 	}
 }
 

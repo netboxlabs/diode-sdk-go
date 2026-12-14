@@ -74,5 +74,6 @@ func VLANTranslationPolicyExplicit() *diode.VLANTranslationPolicy {
 			},
 			Metadata: diode.Metadata{"source": "example"},
 		},
+		Tags: []*diode.Tag{{Name: diode.String("production")}},
 	}
 }

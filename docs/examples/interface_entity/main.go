@@ -121,6 +121,8 @@ func InterfaceExtended() *diode.Interface {
 		MarkConnected:      diode.Bool(true),
 		Channels:           diode.Int64(1),
 		MacAddress:         diode.String("00:11:22:33:44:55"),
+		LagMode:            diode.String("active-backup"),
+		LagHashPolicy:      diode.String("encap2+3"),
 	}
 }
 
@@ -175,6 +177,8 @@ func InterfaceExplicit() *diode.Interface {
 		MarkConnected:      diode.Bool(true),
 		Channels:           diode.Int64(1),
 		MacAddress:         diode.String("00:11:22:33:44:55"),
+		LagMode:            diode.String("active-backup"),
+		LagHashPolicy:      diode.String("encap2+3"),
 		Module: &diode.Module{
 			Device: &diode.Device{
 				DeviceType: &diode.DeviceType{
