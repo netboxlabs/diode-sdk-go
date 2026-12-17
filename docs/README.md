@@ -98,6 +98,7 @@ Switch between patterns by uncommenting the desired function call in `main()`.
 
 ### Extras
 
+- [ConfigContext](examples/config_context/)
 - [CustomField](examples/custom_field/)
 - [CustomFieldChoiceSet](examples/custom_field_choice_set/)
 - [CustomLink](examples/custom_link/)
@@ -137,10 +138,6 @@ Switch between patterns by uncommenting the desired function call in `main()`.
 - [RackGroup](examples/rack_group/)
 - [ScriptModule](examples/script_module/)
 - [VirtualMachineType](examples/virtual_machine_type/)
-
-### Provisioning
-
-- [ConfigContext](examples/config_context/)
 
 ### Tenancy
 
