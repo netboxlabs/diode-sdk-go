@@ -128,7 +128,6 @@ Switch between patterns by uncommenting the desired function call in `main()`.
 ### Other
 
 - [CableBundle](examples/cable_bundle/)
-- [ConfigContext](examples/config_context/)
 - [CoolingFeed](examples/cooling_feed/)
 - [CoolingIntake](examples/cooling_intake/)
 - [CoolingOutflow](examples/cooling_outflow/)
@@ -138,6 +137,10 @@ Switch between patterns by uncommenting the desired function call in `main()`.
 - [RackGroup](examples/rack_group/)
 - [ScriptModule](examples/script_module/)
 - [VirtualMachineType](examples/virtual_machine_type/)
+
+### Provisioning
+
+- [ConfigContext](examples/config_context/)
 
 ### Tenancy
 
