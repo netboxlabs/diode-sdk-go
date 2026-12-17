@@ -45,7 +45,7 @@ func main() {
 func ConfigContextMinimal() *diode.ConfigContext {
 	return &diode.ConfigContext{
 		Name:     diode.String("Example Name"),
-		Data:     diode.String("Example Data"),
+		Data:     diode.String("{\"ntp_servers\": [\"10.0.0.1\"]}"),
 		Metadata: diode.Metadata{"source": "example"},
 	}
 }
@@ -54,7 +54,7 @@ func ConfigContextMinimal() *diode.ConfigContext {
 func ConfigContextExtended() *diode.ConfigContext {
 	return &diode.ConfigContext{
 		Name:        diode.String("Example Name"),
-		Data:        diode.String("Example Data"),
+		Data:        diode.String("{\"ntp_servers\": [\"10.0.0.1\"]}"),
 		Metadata:    diode.Metadata{"source": "example", "custom_key": "custom_value"},
 		Description: diode.String("Example description"),
 		Weight:      diode.Int64(1),
@@ -66,7 +66,7 @@ func ConfigContextExtended() *diode.ConfigContext {
 func ConfigContextExplicit() *diode.ConfigContext {
 	return &diode.ConfigContext{
 		Name:        diode.String("Example Name"),
-		Data:        diode.String("Example Data"),
+		Data:        diode.String("{\"ntp_servers\": [\"10.0.0.1\"]}"),
 		Metadata:    diode.Metadata{"source": "example", "custom_key": "custom_value", "collected_at": "2024-01-15T10:30:00Z"},
 		Description: diode.String("Example description"),
 		Weight:      diode.Int64(1),
