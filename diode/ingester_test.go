@@ -2223,3 +2223,196 @@ func TestOwnerMethods(t *testing.T) {
 		})
 	}
 }
+
+func TestConfigContextMethods(t *testing.T) {
+	data := `{"ntp_servers":["10.0.0.1"]}`
+	tests := []struct {
+		name          string
+		configContext *ConfigContext
+		expected      interface{}
+		method        func(*ConfigContext) interface{}
+	}{
+		{
+			name:          "GetName",
+			configContext: &ConfigContext{Name: String("site-ntp")},
+			expected:      "site-ntp",
+			method: func(c *ConfigContext) interface{} {
+				return c.GetName()
+			},
+		},
+		{
+			name:          "GetWeight",
+			configContext: &ConfigContext{Weight: Int64(1000)},
+			expected:      Int64(1000),
+			method: func(c *ConfigContext) interface{} {
+				return c.GetWeight()
+			},
+		},
+		{
+			name:          "GetIsActive",
+			configContext: &ConfigContext{IsActive: Bool(true)},
+			expected:      Bool(true),
+			method: func(c *ConfigContext) interface{} {
+				return c.GetIsActive()
+			},
+		},
+		{
+			name:          "GetData",
+			configContext: &ConfigContext{Data: String(data)},
+			expected:      data,
+			method: func(c *ConfigContext) interface{} {
+				return c.GetData()
+			},
+		},
+		{
+			name: "GetSites",
+			configContext: &ConfigContext{Sites: []*Site{
+				{Name: String("site-1")},
+				{Name: String("site-2")},
+			}},
+			expected: []*diodepb.Site{
+				{Name: "site-1"},
+				{Name: "site-2"},
+			},
+			method: func(c *ConfigContext) interface{} {
+				return c.GetSites()
+			},
+		},
+		{
+			name: "GetRoles",
+			configContext: &ConfigContext{Roles: []*DeviceRole{
+				{Name: String("access-point")},
+			}},
+			expected: []*diodepb.DeviceRole{
+				{Name: "access-point"},
+			},
+			method: func(c *ConfigContext) interface{} {
+				return c.GetRoles()
+			},
+		},
+		{
+			name: "GetTags",
+			configContext: &ConfigContext{Tags: []*Tag{
+				{Name: String("mist")},
+			}},
+			expected: []*diodepb.Tag{
+				{Name: "mist"},
+			},
+			method: func(c *ConfigContext) interface{} {
+				return c.GetTags()
+			},
+		},
+		{
+			name:          "GetSitesEmpty",
+			configContext: &ConfigContext{},
+			expected:      []*diodepb.Site(nil),
+			method: func(c *ConfigContext) interface{} {
+				return c.GetSites()
+			},
+		},
+		{
+			name: "ConvertToProtoMessage",
+			configContext: &ConfigContext{
+				Name:     String("site-ntp"),
+				Weight:   Int64(1000),
+				IsActive: Bool(true),
+				Sites:    []*Site{{Name: String("site-1")}},
+				Roles:    []*DeviceRole{{Name: String("access-point")}},
+				Tags:     []*Tag{{Name: String("mist")}},
+				Data:     String(data),
+			},
+			expected: &diodepb.ConfigContext{
+				Name:     "site-ntp",
+				Weight:   Int64(1000),
+				IsActive: Bool(true),
+				Sites:    []*diodepb.Site{{Name: "site-1"}},
+				Roles:    []*diodepb.DeviceRole{{Name: "access-point"}},
+				Tags:     []*diodepb.Tag{{Name: "mist"}},
+				Data:     data,
+			},
+			method: func(c *ConfigContext) interface{} {
+				return c.ConvertToProtoMessage()
+			},
+		},
+		{
+			name: "ConvertToProtoEntity",
+			configContext: &ConfigContext{
+				Name:  String("site-ntp"),
+				Sites: []*Site{{Name: String("site-1")}},
+				Data:  String(data),
+			},
+			expected: &diodepb.Entity{
+				Entity: &diodepb.Entity_ConfigContext{
+					ConfigContext: &diodepb.ConfigContext{
+						Name:  "site-ntp",
+						Sites: []*diodepb.Site{{Name: "site-1"}},
+						Data:  data,
+					},
+				},
+			},
+			method: func(c *ConfigContext) interface{} {
+				return c.ConvertToProtoEntity()
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			require.Equal(t, tt.expected, tt.method(tt.configContext))
+		})
+	}
+}
+
+func TestConfigContextConvertsEveryField(t *testing.T) {
+	data := `{"ntp_servers":["10.0.0.1"]}`
+	metadata, err := structpb.NewStruct(map[string]interface{}{"source": "mist"})
+	require.NoError(t, err)
+
+	configContext := &ConfigContext{
+		Name:          String("site-ntp"),
+		Weight:        Int64(1000),
+		Description:   String("NTP servers for Mist sites"),
+		IsActive:      Bool(false),
+		Regions:       []*Region{{Name: String("emea")}},
+		SiteGroups:    []*SiteGroup{{Name: String("branches")}},
+		Sites:         []*Site{{Name: String("site-1")}},
+		Locations:     []*Location{{Name: String("floor-1")}},
+		DeviceTypes:   []*DeviceType{{Model: String("AP45")}},
+		Roles:         []*DeviceRole{{Name: String("access-point")}},
+		Platforms:     []*Platform{{Name: String("mist-ap")}},
+		ClusterTypes:  []*ClusterType{{Name: String("vsphere")}},
+		ClusterGroups: []*ClusterGroup{{Name: String("dc-clusters")}},
+		Clusters:      []*Cluster{{Name: String("cluster-1")}},
+		TenantGroups:  []*TenantGroup{{Name: String("retail")}},
+		Tenants:       []*Tenant{{Name: String("tenant-1")}},
+		Owner:         &Owner{Name: String("network-team")},
+		Tags:          []*Tag{{Name: String("mist")}},
+		Data:          String(data),
+		Metadata:      Metadata{"source": "mist"},
+	}
+
+	expected := &diodepb.ConfigContext{
+		Name:          "site-ntp",
+		Weight:        Int64(1000),
+		Description:   String("NTP servers for Mist sites"),
+		IsActive:      Bool(false),
+		Regions:       []*diodepb.Region{{Name: "emea"}},
+		SiteGroups:    []*diodepb.SiteGroup{{Name: "branches"}},
+		Sites:         []*diodepb.Site{{Name: "site-1"}},
+		Locations:     []*diodepb.Location{{Name: "floor-1"}},
+		DeviceTypes:   []*diodepb.DeviceType{{Model: "AP45"}},
+		Roles:         []*diodepb.DeviceRole{{Name: "access-point"}},
+		Platforms:     []*diodepb.Platform{{Name: "mist-ap"}},
+		ClusterTypes:  []*diodepb.ClusterType{{Name: "vsphere"}},
+		ClusterGroups: []*diodepb.ClusterGroup{{Name: "dc-clusters"}},
+		Clusters:      []*diodepb.Cluster{{Name: "cluster-1"}},
+		TenantGroups:  []*diodepb.TenantGroup{{Name: "retail"}},
+		Tenants:       []*diodepb.Tenant{{Name: "tenant-1"}},
+		Owner:         &diodepb.Owner{Name: "network-team"},
+		Tags:          []*diodepb.Tag{{Name: "mist"}},
+		Data:          data,
+		Metadata:      metadata,
+	}
+
+	require.Equal(t, expected, configContext.ConvertToProtoMessage())
+}
